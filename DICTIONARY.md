@@ -20,13 +20,13 @@ Rows: 4,077
 | middle_name | VARCHAR | 12.3% | A. |  |
 | suffix | VARCHAR | 90.3% | II |  |
 | birth_month | INTEGER | 42.1% | 1 |  |
-| birth_day | INTEGER | 42.2% | 1 |  |
+| birth_day | INTEGER | 42.1% | 1 |  |
 | birth_year | INTEGER | 0.0% | 1732 |  |
 | birth_city | VARCHAR | 0.6% | (Belmont), Philadelphia |  |
 | birth_state | VARCHAR | 0.0% | AK |  |
-| death_month | INTEGER | 41.5% | 1 |  |
+| death_month | INTEGER | 41.4% | 1 |  |
 | death_day | INTEGER | 41.5% | 1 |  |
-| death_year | INTEGER | 41.5% | 1790 |  |
+| death_year | INTEGER | 41.4% | 1790 |  |
 | death_city | VARCHAR | 58.5% | (Belmont), Philadelphia |  |
 | death_state | VARCHAR | 58.3% | AK |  |
 | gender | VARCHAR | 0.0% | Declined to Report |  |

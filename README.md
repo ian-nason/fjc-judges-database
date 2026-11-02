@@ -54,6 +54,32 @@ SELECT appointing_president, COUNT(*) AS appointments, ROUND(AVG(confirmation_da
 FROM federal_judicial_service WHERE nomination_date >= '1981-01-01' GROUP BY 1 ORDER BY MIN(nomination_date);
 ```
 
+## November 2, 2026 local refresh candidate
+
+The isolated candidate in `data/fjc-judges-2026-11-02.duckdb` contains 37,797 rows
+across the same six tables and 4,077 judges. Four of seven export hashes differ
+from the **published October 17 source manifest** (five differ from the older local
+raw cache). Latest commission date advances from October 2 to October 22, 2026.
+All 14 data checks and ten regression tests pass. This candidate has not been uploaded.
+
+Exact source pins, sizes and prior published hashes are in
+[`docs/source-lock-2026-11-02.json`](docs/source-lock-2026-11-02.json); row counts,
+schema, null statistics and artifact SHA-256 are in
+[`docs/refresh-2026-11-02.json`](docs/refresh-2026-11-02.json).
+The new downloader limits each export to its audited size (and 10 MiB maximum),
+checks SHA-256 and preserves mismatched or incomplete files for review.
+
+```sh
+python refresh_snapshot.py
+python build_database.py --raw-dir data/raw-2026-11-02 \
+  --output data/fjc-judges-2026-11-02.duckdb --dictionary data/DICTIONARY-2026-11-02.md
+python -m unittest -v test_refresh test_snapshot
+```
+
+Use a new output path if the candidate already exists. Public quick-start examples
+above continue to address the previously published artifact until this candidate
+is explicitly released.
+
 ## October 17, 2026 refresh
 
 37,797 rows across six tables, including 4,077 judges. Source identities, hashes and checks are in

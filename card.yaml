@@ -12,7 +12,8 @@ intro: |
   Directory: demographics, every appointment with its nomination -> confirmation -> commission
   timeline, chief-judge and senior-status dates, education, career, and other federal judicial
   service. Six normalised tables joined on `nid`, plus `v_current_judges`.
-  Snapshot: October 17, 2026. Chief-judge year columns and raw birth/degree-year text
+  Candidate snapshot: November 2, 2026 (not yet uploaded). Latest commission: October 22, 2026.
+  Chief-judge year columns and raw birth/degree-year text
   preserve source precision; no first-of-year dates are invented.
   Appointment counts are not distinct-judge counts. `v_current_judges` is current only as of this snapshot.
   Within this database join on `nid`; CourtListener `judges.fjc_id` joins this directory's `judges.jid`.

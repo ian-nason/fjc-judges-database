@@ -1,0 +1,16 @@
+
+test_approximate_birth_and_degree_years_preserve_source (test_refresh.PrecisionTests.test_approximate_birth_and_degree_years_preserve_source) ... ok
+test_failed_refresh_preserves_cached_source (test_refresh.PrecisionTests.test_failed_refresh_preserves_cached_source) ... ok
+test_integer_loss_or_rounding_stops (test_refresh.PrecisionTests.test_integer_loss_or_rounding_stops) ... ok
+test_missing_sources_do_not_create_database (test_refresh.PrecisionTests.test_missing_sources_do_not_create_database) ... ok
+test_nonchief_date_loss_stops (test_refresh.PrecisionTests.test_nonchief_date_loss_stops) ... ok
+test_refuse_existing_artifact (test_refresh.PrecisionTests.test_refuse_existing_artifact) ... ok
+test_unsupported_service_precision_stops (test_refresh.PrecisionTests.test_unsupported_service_precision_stops) ... ok
+test_year_only_service_keeps_precision_and_legacy_date (test_refresh.PrecisionTests.test_year_only_service_keeps_precision_and_legacy_date) ... ok
+test_download_and_reuse_pin (test_snapshot.SnapshotTests.test_download_and_reuse_pin) ... ok
+test_mismatch_and_incomplete_preserved (test_snapshot.SnapshotTests.test_mismatch_and_incomplete_preserved) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.337s
+
+OK

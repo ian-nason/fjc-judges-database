@@ -1,0 +1,18 @@
+
+  Validation:
+    [PASS] judges: nid unique  (0)
+    [PASS] judges: >= 4,000 judges  (4,077)
+    [PASS] federal_judicial_service: every nid exists in judges  (0)
+    [PASS] education: every nid exists in judges  (0)
+    [PASS] professional_career: every nid exists in judges  (0)
+    [PASS] other_federal_judicial_service: every nid exists in judges  (0)
+    [PASS] other_nominations_recess: every nid exists in judges  (0)
+    [PASS] federal_judicial_service: commission_date parsed (> 99%)  (99.31%)
+    [PASS] federal_judicial_service: earliest commission 1789  (1789-09-26)
+    [PASS] federal_judicial_service: a 2026 commission exists  (2026-10-22)
+    [PASS] federal_judicial_service: (nid, sequence) unique  (0)
+    [PASS] federal_judicial_service: court_type populated  (100.00%)
+    [PASS] judges: birth_year populated (> 95%)  (100.0%)
+    [PASS] chief-judge year precision retained  (1271)
+
+  Validation: 0 failure(s)
