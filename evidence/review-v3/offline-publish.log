@@ -1,0 +1,57 @@
+{
+  "status": "passed",
+  "offline": true,
+  "mocked": [
+    "HF repo_info",
+    "HF get_paths_info"
+  ],
+  "upload_calls": 0,
+  "command": [
+    "publish_checked.py",
+    "--db",
+    "data/review-v3/fjc-judges.duckdb",
+    "--provenance",
+    "data/review-v3/sources-2026-11-02.json",
+    "--dictionary",
+    "data/review-v3/DICTIONARY.md",
+    "--receipt",
+    "evidence/review-v3/offline-publish.json",
+    "--expected-parent",
+    "6a4525ba5aff7cb66904d291ae0b6e77311c8a27",
+    "--dry-run"
+  ],
+  "publisher_stdout": {
+    "destination": "Nason/fjc-judges-database",
+    "bytes": 3944448,
+    "sha256": "fade09c78d0e177f365083673054e0005a46ec826c279b43c2446afc46a37567",
+    "parent": "6a4525ba5aff7cb66904d291ae0b6e77311c8a27",
+    "tables": [
+      [
+        "education",
+        8159
+      ],
+      [
+        "federal_judicial_service",
+        4777
+      ],
+      [
+        "judges",
+        4077
+      ],
+      [
+        "other_federal_judicial_service",
+        618
+      ],
+      [
+        "other_nominations_recess",
+        836
+      ],
+      [
+        "professional_career",
+        19330
+      ]
+    ],
+    "example_rows": 8,
+    "dry_run": true
+  }
+}

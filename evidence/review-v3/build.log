@@ -1,0 +1,37 @@
+{
+  "status": "validated",
+  "sha256": "fade09c78d0e177f365083673054e0005a46ec826c279b43c2446afc46a37567",
+  "bytes": 3944448,
+  "counts": {
+    "judges": {
+      "new": 4077
+    },
+    "federal_judicial_service": {
+      "new": 4777
+    },
+    "education": {
+      "new": 8159
+    },
+    "professional_career": {
+      "new": 19330
+    },
+    "other_federal_judicial_service": {
+      "new": 618
+    },
+    "other_nominations_recess": {
+      "new": 836
+    }
+  },
+  "chief_year_counts": [
+    1271,
+    1167,
+    5,
+    4
+  ],
+  "queries": {
+    "dates": [
+      "1789-09-26",
+      "2026-10-22"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+
+test_approximate_birth_and_degree_years_preserve_source (test_refresh.PrecisionTests.test_approximate_birth_and_degree_years_preserve_source) ... ok
+test_failed_refresh_preserves_cached_source (test_refresh.PrecisionTests.test_failed_refresh_preserves_cached_source) ... ok
+test_integer_loss_or_rounding_stops (test_refresh.PrecisionTests.test_integer_loss_or_rounding_stops) ... ok
+test_missing_sources_do_not_create_database (test_refresh.PrecisionTests.test_missing_sources_do_not_create_database) ... ok
+test_nonchief_date_loss_stops (test_refresh.PrecisionTests.test_nonchief_date_loss_stops) ... ok
+test_nonempty_unnamed_column_stops (test_refresh.PrecisionTests.test_nonempty_unnamed_column_stops) ... ok
+test_refuse_existing_artifact (test_refresh.PrecisionTests.test_refuse_existing_artifact) ... ok
+test_unsupported_service_precision_stops (test_refresh.PrecisionTests.test_unsupported_service_precision_stops) ... ok
+test_year_only_service_keeps_precision_and_legacy_date (test_refresh.PrecisionTests.test_year_only_service_keeps_precision_and_legacy_date) ... ok
+test_download_and_reuse_pin (test_snapshot.SnapshotTests.test_download_and_reuse_pin) ... ok
+test_mismatch_and_incomplete_preserved (test_snapshot.SnapshotTests.test_mismatch_and_incomplete_preserved) ... ok
+test_flat_and_nested_validation (test_publish_checked.PublisherTests.test_flat_and_nested_validation) ... ok
+test_invalid_counts_rejected (test_publish_checked.PublisherTests.test_invalid_counts_rejected) ... ok
+test_lfs_identity (test_publish_checked.PublisherTests.test_lfs_identity) ... ok
+test_missing_counts_fails_before_publish (test_publish_checked.PublisherTests.test_missing_counts_fails_before_publish) ... ok
+test_plain_blob_oversized_or_truncated_rejected (test_publish_checked.PublisherTests.test_plain_blob_oversized_or_truncated_rejected) ... ok
+test_plain_blob_streamed_identity (test_publish_checked.PublisherTests.test_plain_blob_streamed_identity) ... ok
+test_remote_hash_mismatch_rejected (test_publish_checked.PublisherTests.test_remote_hash_mismatch_rejected) ... ok
+test_missing_and_duplicate_inventory_rejected (test_checked.CheckedBuildTests.test_missing_and_duplicate_inventory_rejected) ... ok
+test_old_report_is_rejected (test_checked.CheckedBuildTests.test_old_report_is_rejected) ... ok
+test_pinned_sources_and_tamper_detection (test_checked.CheckedBuildTests.test_pinned_sources_and_tamper_detection) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 0.363s
+
+OK

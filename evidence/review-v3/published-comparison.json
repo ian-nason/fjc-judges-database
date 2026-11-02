@@ -1,0 +1,45 @@
+{
+  "checked_utc": "2026-11-02T22:00:55.406989+00:00",
+  "previous_hf_revision": "6a4525ba5aff7cb66904d291ae0b6e77311c8a27",
+  "previous_bytes": 3682304,
+  "previous_sha256": "a5a3315f1dba24ed69ea8a4e705288cc927a803727bd3fbb5242e43859ae67ac",
+  "previous_identity_verified_against_public_provenance": true,
+  "counts": {
+    "judges": {
+      "previous": 4077,
+      "current": 4077
+    },
+    "federal_judicial_service": {
+      "previous": 4777,
+      "current": 4777
+    },
+    "education": {
+      "previous": 8159,
+      "current": 8159
+    },
+    "professional_career": {
+      "previous": 19330,
+      "current": 19330
+    },
+    "other_federal_judicial_service": {
+      "previous": 618,
+      "current": 618
+    },
+    "other_nominations_recess": {
+      "previous": 836,
+      "current": 836
+    }
+  },
+  "added_appointment_keys": [],
+  "removed_appointment_keys": [],
+  "changed_commission_dates": [
+    {
+      "nid": 13762219,
+      "sequence": 1,
+      "first_name": "Angela",
+      "last_name": "Colmenero",
+      "previous_date": null,
+      "current_date": "2026-10-22"
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "code_revision": "4f27af8d69303573d97b6ec215af60a7218104e0",
+  "code_sha256": {
+    "build_checked.py": "162c902781b13cb35a78bb6491a9dac5db823f8c6b93b33c6c2576be2609c200",
+    "build_database.py": "d2d2c6bbec5709a737c010f57e2da397c003a41e01611707ae0aea97086cc7d1",
+    "card.yaml": "3e537107a0bc3b0d8302acaf82a4abbf2a29219199260058a161bdf4d05f6d89",
+    "download_data.sh": "96a57f705884633e9c9fdb6ae0c67dec8534d5f2015815ab18d10d4bb239cb02",
+    "offline_publish_check.py": "6c6f127d6288de8614fade4dee6ecc0dff3da7246bc40239b96a18a0870cdfc6",
+    "publish_checked.py": "f89829313c16702e66f07371e2f4ac2369605e1acd4e2b270b14c7a8a10db593",
+    "publish_to_hf.py": "b83464d8c3c20043baefb22d0ad3916cc85a3368a2d7761ba04d8447284b112c",
+    "pyproject.toml": "498af132012690ff2e52085750cd29b9ea9f453f60e024789af92a00a1ae9c7a",
+    "refresh_snapshot.py": "934c6ebbb0bc5d8f51b996928415207958f905e841148bed6ceab400556cb7a3",
+    "run_smoke.py": "83a66bba7f5edfaff43020cce6b846b1af8416131ebbd471e35a1e2dfd709ae1",
+    "smoke_python.py": "5be5cdba8e097390f14efcc4a52a331f6a8092a1947f34b7b7525362347296c9",
+    "smoke_r.R": "3ed7d8bb4384d0bccf2b76f88f2f27b4f9352b90bc4ad5f38e5c4744763e20f1",
+    "test_checked.py": "9a4e2e25a36fdae2c922feb9e5b2da90a1928307e6a5fcc967b07b3af3620e98",
+    "test_publish_checked.py": "08e165aca59ee086350f73a3393eb81b34d9379518c916e39d696f37cebbd538",
+    "test_refresh.py": "c0fef831411a812951bcd1d21e5566ed7d3dadb91a49c96642b60d2fb6bdab8b",
+    "test_snapshot.py": "41a6cb465d248214103aac09d93f9c8d8d7c222ad38d7952cc36774fce94e92c"
+  },
+  "runs": [
+    {
+      "repository": "fjc-judges-refresh",
+      "label": "unit-tests",
+      "command": [
+        "/home/inason/datapond-maintenance/fjc-judges-database/.venv/bin/python",
+        "-m",
+        "unittest",
+        "-v",
+        "test_refresh",
+        "test_snapshot",
+        "test_publish_checked",
+        "test_checked"
+      ],
+      "started_utc": "2026-11-02T21:59:25.710481+00:00",
+      "completed_utc": "2026-11-02T21:59:26.498938+00:00",
+      "code_revision": "4f27af8d69303573d97b6ec215af60a7218104e0",
+      "exit_code": 0,
+      "log": "fjc-judges-refresh/evidence/review-v3/unit-tests.log",
+      "log_sha256": "38454f12d20df67a9bf49fd668211da37efb817fa9fb805d928ba10b720260d7"
+    },
+    {
+      "repository": "fjc-judges-refresh",
+      "label": "build",
+      "command": [
+        "/home/inason/datapond-maintenance/fjc-judges-database/.venv/bin/python",
+        "build_checked.py",
+        "--raw-dir",
+        "data/raw-2026-11-02",
+        "--output-dir",
+        "data/review-v3"
+      ],
+      "started_utc": "2026-11-02T21:59:36.269854+00:00",
+      "completed_utc": "2026-11-02T21:59:37.959324+00:00",
+      "code_revision": "4f27af8d69303573d97b6ec215af60a7218104e0",
+      "exit_code": 0,
+      "log": "fjc-judges-refresh/evidence/review-v3/build.log",
+      "log_sha256": "35836adfa667c0b4f6f5fec80a262191d8263249ea4c67aa8462dbcd12a65271"
+    },
+    {
+      "repository": "fjc-judges-refresh",
+      "label": "offline-publish",
+      "command": [
+        "/home/inason/datapond-maintenance/fjc-judges-database/.venv/bin/python",
+        "offline_publish_check.py",
+        "--directory",
+        "data/review-v3",
+        "--expected-parent",
+        "6a4525ba5aff7cb66904d291ae0b6e77311c8a27",
+        "--receipt",
+        "evidence/review-v3/offline-publish.json"
+      ],
+      "started_utc": "2026-11-02T21:59:37.995671+00:00",
+      "completed_utc": "2026-11-02T21:59:38.386849+00:00",
+      "code_revision": "4f27af8d69303573d97b6ec215af60a7218104e0",
+      "exit_code": 0,
+      "log": "fjc-judges-refresh/evidence/review-v3/offline-publish.log",
+      "log_sha256": "8dfb2ed0a4e56353d93062f0f3aa5af202f610ff110e1e4ce1596b508887404a"
+    },
+    {
+      "repository": "fjc-judges-refresh",
+      "label": "clients",
+      "command": [
+        "/home/inason/datapond-maintenance/fjc-judges-database/.venv/bin/python",
+        "run_smoke.py",
+        "--db",
+        "data/review-v3/fjc-judges.duckdb",
+        "--python",
+        "/home/inason/datapond-maintenance/closeout-2026-10-20/packages/python-clean-02/bin/python",
+        "--rscript",
+        "/home/inason/miniconda3/envs/datapond-r/bin/Rscript",
+        "--r-library",
+        "/home/inason/datapond-maintenance/closeout-2026-10-20/packages/r-clean-library"
+      ],
+      "started_utc": "2026-11-02T21:59:40.582601+00:00",
+      "completed_utc": "2026-11-02T21:59:41.964202+00:00",
+      "code_revision": "4f27af8d69303573d97b6ec215af60a7218104e0",
+      "exit_code": 0,
+      "log": "fjc-judges-refresh/evidence/review-v3/clients.log",
+      "log_sha256": "1509244f36a19ff55893a706320152793b59e62f6d0d2e9687b483b8d6a7081c"
+    }
+  ]
+}

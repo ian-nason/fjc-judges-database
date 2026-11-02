@@ -1,6 +1,18 @@
 {
   "source_snapshot": "2026-11-02",
-  "build_source_revision": "f2b7bfd095b4da15a6d6e5cda4b9c28e0151ddab",
+  "checked_utc": "2026-11-02T21:59:37.886794+00:00",
+  "build_source_revision": "4f27af8d69303573d97b6ec215af60a7218104e0",
+  "code_sha256": {
+    "build_database.py": "d2d2c6bbec5709a737c010f57e2da397c003a41e01611707ae0aea97086cc7d1",
+    "build_checked.py": "162c902781b13cb35a78bb6491a9dac5db823f8c6b93b33c6c2576be2609c200",
+    "refresh_snapshot.py": "934c6ebbb0bc5d8f51b996928415207958f905e841148bed6ceab400556cb7a3",
+    "publish_checked.py": "f89829313c16702e66f07371e2f4ac2369605e1acd4e2b270b14c7a8a10db593",
+    "test_refresh.py": "c0fef831411a812951bcd1d21e5566ed7d3dadb91a49c96642b60d2fb6bdab8b",
+    "test_snapshot.py": "41a6cb465d248214103aac09d93f9c8d8d7c222ad38d7952cc36774fce94e92c",
+    "test_publish_checked.py": "08e165aca59ee086350f73a3393eb81b34d9379518c916e39d696f37cebbd538",
+    "test_checked.py": "9a4e2e25a36fdae2c922feb9e5b2da90a1928307e6a5fcc967b07b3af3620e98"
+  },
+  "raw_directory": "/mnt/c/Users/ignna/Documents/Codex/2026-11-02/task-4/fjc-judges-refresh/data/raw-2026-11-02",
   "sources": [
     {
       "file": "judges.csv",
@@ -59,6 +71,7 @@
       "changed_since_published": true
     }
   ],
+  "dictionary_sha256": "52bcfb6bc2f25f48042e2a238c37c42bbac01c0771726ad74d8b47592bdbbbfd",
   "tables": {
     "judges": 4077,
     "federal_judicial_service": 4777,
@@ -68,12 +81,6 @@
     "other_nominations_recess": 836
   },
   "rows": 37797,
-  "commission_range": [
-    "1789-09-26",
-    "2026-10-22"
-  ],
-  "bytes": 3420160,
-  "sha256": "a3475b07fe296249acbb4aadb27010b7ba7441eb620e0d6baea3b0a8830c9e8c",
   "schema": {
     "judges": [
       [
@@ -1039,7 +1046,51 @@
       0.0
     ]
   ],
-  "validation_failures": 0,
-  "validation_count": 14,
-  "checked_utc": "2026-11-02T21:16:22.976750+00:00"
+  "validation": {
+    "status": "validated",
+    "sha256": "fade09c78d0e177f365083673054e0005a46ec826c279b43c2446afc46a37567",
+    "bytes": 3944448,
+    "counts": {
+      "judges": {
+        "new": 4077
+      },
+      "federal_judicial_service": {
+        "new": 4777
+      },
+      "education": {
+        "new": 8159
+      },
+      "professional_career": {
+        "new": 19330
+      },
+      "other_federal_judicial_service": {
+        "new": 618
+      },
+      "other_nominations_recess": {
+        "new": 836
+      }
+    },
+    "chief_year_counts": [
+      1271,
+      1167,
+      5,
+      4
+    ],
+    "queries": {
+      "dates": [
+        "1789-09-26",
+        "2026-10-22"
+      ]
+    }
+  },
+  "build_command": [
+    "/home/inason/datapond-maintenance/fjc-judges-database/.venv/bin/python",
+    "/mnt/c/Users/ignna/Documents/Codex/2026-11-02/task-4/fjc-judges-refresh/build_database.py",
+    "--raw-dir",
+    "/mnt/c/Users/ignna/Documents/Codex/2026-11-02/task-4/fjc-judges-refresh/data/raw-2026-11-02",
+    "--output",
+    "/mnt/c/Users/ignna/Documents/Codex/2026-11-02/task-4/fjc-judges-refresh/data/review-v3/candidate.partial.duckdb",
+    "--dictionary",
+    "/mnt/c/Users/ignna/Documents/Codex/2026-11-02/task-4/fjc-judges-refresh/data/review-v3/candidate.partial-DICTIONARY.md"
+  ]
 }

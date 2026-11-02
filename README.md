@@ -21,7 +21,7 @@ and other federal judicial service. Companion to [fjc](https://github.com/ian-na
 
 ## Quick start
 
-The refreshed database file is approximately 3.3 MiB on disk.
+The refreshed database file is approximately 3.8 MiB on disk.
 
 Install/upgrade Python with `python -m pip install --upgrade datapond` (the examples use 0.1.5), or install released R datapond from [CRAN](https://cran.r-project.org/package=datapond) with `install.packages("datapond")`. R 0.1.1 remains a separate development version. Python 0.1.1 cannot attach the hyphenated `fjc-judges` ID; upgrade before running this example.
 
@@ -161,3 +161,7 @@ overwrite a head that another publisher has changed.
 Code: MIT. Data: public domain (Federal Judicial Center).
 
 The reviewed current hosted card is retained in [HF-README.md](HF-README.md). The checked publisher still generates future cards from `card.yaml`; that template includes recurring reader guidance. Compare the generated card against this reviewed copy before upload. For a future release, update counts and version links, retain the guidance and caveats, and inspect the rendered card before upload.
+
+The verified prior public HF snapshot has identical table counts and appointment
+keys. Judge Angela Colmenero's existing appointment (nid 13762219, sequence 1)
+gained commission date 2026-10-22; see `evidence/review-v3/published-comparison.json`.
