@@ -17,7 +17,7 @@ and other federal judicial service. Companion to [fjc](https://github.com/ian-na
 
 `nid` links the six tables within this directory. Child tables have several rows per judge, so count distinct `nid` values for people and appointment rows for service records. For CourtListener, join `courtlistener.judges.fjc_id` to this database's `judges.jid`, not `nid`.
 
-`v_current_judges` lists appointments with no termination date as recorded in the source snapshot (November 2, 2026 for this local candidate) (active and senior service). It is not a live roster. Columns and null rates: [DICTIONARY.md](DICTIONARY.md).
+`v_current_judges` lists appointments with no termination date as recorded in the published November 2, 2026 source snapshot (active and senior service). It is not a live roster. Columns and null rates: [DICTIONARY.md](DICTIONARY.md).
 
 ## Quick start
 
@@ -54,14 +54,19 @@ SELECT appointing_president, COUNT(*) AS appointments, ROUND(AVG(confirmation_da
 FROM federal_judicial_service WHERE nomination_date >= '1981-01-01' GROUP BY 1 ORDER BY MIN(nomination_date);
 ```
 
-## November 2, 2026 local refresh candidate
+## November 2, 2026 published refresh
 
-The isolated candidate in `data/review-v3/fjc-judges.duckdb` contains 37,797 rows
+The audited build in `data/review-v3/fjc-judges.duckdb` contains 37,797 rows
 across the same six tables and 4,077 judges. Four of seven export hashes differ
 from the **published October 17 source manifest** (five differ from the older local
 raw cache). Latest commission date advances from October 2 to October 22, 2026.
 The checked build requires exact snapshot counts and dates, all 15 builder checks,
-and a publisher-compatible validation report. Regression and client receipts are in `evidence/`. This candidate has not been uploaded.
+and a publisher-compatible validation report. Regression and client receipts are in `evidence/`.
+The [immutable published release](https://huggingface.co/datasets/Nason/fjc-judges-database/commit/70e819689c22f846e7396ae623a390836a82dd80)
+is 3,944,448 bytes, SHA-256
+`fade09c78d0e177f365083673054e0005a46ec826c279b43c2446afc46a37567`.
+The guarded publisher verified both the immutable revision and `main`, including
+all table counts, chief-judge year precision and the October 22 commission date.
 
 Exact source pins, sizes and prior published hashes are in
 [`docs/source-lock-2026-11-02.json`](docs/source-lock-2026-11-02.json); row counts,
@@ -76,9 +81,8 @@ python build_checked.py --raw-dir data/raw-2026-11-02 --output-dir data/review-v
 python -m unittest -v test_refresh test_snapshot test_publish_checked test_checked
 ```
 
-Use a new output path if the candidate already exists. Public quick-start examples
-above continue to address the previously published artifact until this candidate
-is explicitly released.
+Use a new output path if the build already exists. The public quick-start examples
+above address this November 2 release through the existing registry's `main` URL.
 
 ## October 17, 2026 refresh
 
