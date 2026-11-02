@@ -1,0 +1,72 @@
+[
+  {
+    "file": "judges.csv",
+    "url": "https://www.fjc.gov/sites/default/files/history/judges.csv",
+    "checked_utc": "2026-11-02T21:31:59.190249+00:00",
+    "last_modified": "Mon, 02 Nov 2026 06:05:19 GMT",
+    "etag": "\"53414f-65f44ee389262\"",
+    "bytes": 5456207,
+    "sha256": "297487ac1c189c3508b6bee37319ff0fde4f64e10b5955092014832d463e04ce",
+    "matches_candidate_source": true
+  },
+  {
+    "file": "demographics.csv",
+    "url": "https://www.fjc.gov/sites/default/files/history/demographics.csv",
+    "checked_utc": "2026-11-02T21:31:59.858536+00:00",
+    "last_modified": "Mon, 02 Nov 2026 06:05:20 GMT",
+    "etag": "\"782dc-65f44ee48892e\"",
+    "bytes": 492252,
+    "sha256": "01f5638d1661b90696165e747863c34fd0a57f467d8c2caf67b6e78e6b8f0cb1",
+    "matches_candidate_source": true
+  },
+  {
+    "file": "education.csv",
+    "url": "https://www.fjc.gov/sites/default/files/history/education.csv",
+    "checked_utc": "2026-11-02T21:32:00.210918+00:00",
+    "last_modified": "Mon, 02 Nov 2026 06:05:23 GMT",
+    "etag": "\"a686d-65f44ee74268a\"",
+    "bytes": 682093,
+    "sha256": "0b8bb078b6edce88e25ba47bf87f72a45b475f0b0f562e0a7793c87d21c58e2a",
+    "matches_candidate_source": true
+  },
+  {
+    "file": "federal-judicial-service.csv",
+    "url": "https://www.fjc.gov/sites/default/files/history/federal-judicial-service.csv",
+    "checked_utc": "2026-11-02T21:32:00.824735+00:00",
+    "last_modified": "Mon, 02 Nov 2026 06:05:22 GMT",
+    "etag": "\"1902f3-65f44ee64e270\"",
+    "bytes": 1639155,
+    "sha256": "2c124e5b008c501ff21d371c3affe4a1c3fe426c21e13ff849ad837af08211f7",
+    "matches_candidate_source": true
+  },
+  {
+    "file": "other-federal-judicial-service.csv",
+    "url": "https://www.fjc.gov/sites/default/files/history/other-federal-judicial-service.csv",
+    "checked_utc": "2026-11-02T21:32:01.329167+00:00",
+    "last_modified": "Mon, 02 Nov 2026 06:05:22 GMT",
+    "etag": "\"22c6f-65f44ee661ae0\"",
+    "bytes": 142447,
+    "sha256": "81d66b38f5b75a28f3877abb163001117a3a506be0b98afea8488ab1d723d05f",
+    "matches_candidate_source": true
+  },
+  {
+    "file": "other-nominations-recess.csv",
+    "url": "https://www.fjc.gov/sites/default/files/history/other-nominations-recess.csv",
+    "checked_utc": "2026-11-02T21:32:01.660858+00:00",
+    "last_modified": "Mon, 02 Nov 2026 06:05:25 GMT",
+    "etag": "\"1d039-65f44ee92cf6a\"",
+    "bytes": 118841,
+    "sha256": "e75c02d5e22b03cd8bfaf57ee3d0f63ca5198f53899227b792615df305ac3f5c",
+    "matches_candidate_source": true
+  },
+  {
+    "file": "professional-career.csv",
+    "url": "https://www.fjc.gov/sites/default/files/history/professional-career.csv",
+    "checked_utc": "2026-11-02T21:32:01.970641+00:00",
+    "last_modified": "Mon, 02 Nov 2026 06:05:25 GMT",
+    "etag": "\"1dda32-65f44ee907e62\"",
+    "bytes": 1956402,
+    "sha256": "bf20c1badd0ba73ac5d4a2d3bba0f98772822ca2f7b3209d4c5bf60ac42dcaed",
+    "matches_candidate_source": true
+  }
+]

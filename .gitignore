@@ -4,3 +4,5 @@ data/
 *.duckdb.tmp/
 .venv/
 __pycache__/
+
+evidence/*-cache/

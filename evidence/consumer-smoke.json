@@ -1,0 +1,19 @@
+{
+  "python": {
+    "exit_code": 0,
+    "stdout": "{\"passed\": true, \"client\": \"Python datapond\", \"version\": \"0.1.5\", \"duckdb\": \"1.5.6\", \"judges\": 4077, \"appointments\": 4777, \"latest_commission\": \"2026-10-22\"}\n",
+    "stderr": "",
+    "elapsed_seconds": 0.592
+  },
+  "r": {
+    "exit_code": 0,
+    "stdout": "{\"passed\":true,\"client\":\"R datapond\",\"version\":\"0.1.0\",\"duckdb\":\"1.5.5\",\"judges\":4077,\"appointments\":4777,\"latest_commission\":\"2026-10-22\"}",
+    "stderr": "duckdb is storing downloaded extensions and secrets under ~/.duckdb:\n\u2139 /home/inason/.duckdb\nThis persists across sessions and is shared with the DuckDB CLI and other clients.\n\u2139 Run duckdb(shared_home = FALSE) to use a temporary directory instead.\n\u2139 See ?duckdb_storage for details and alternatives.\nduckdb is storing downloaded extensions and secrets under ~/.duckdb:\n\u2139 /home/inason/.duckdb\nThis persists across sessions and is shared with the DuckDB CLI and other clients.\n\u2139 Run duckdb(shared_home = FALSE) to use a temporary directory instead.\n\u2139 See ?duckdb_storage for details and alternatives.\n",
+    "elapsed_seconds": 0.995
+  },
+  "http": {
+    "requests": 26,
+    "bytes_sent": 4481032,
+    "ranges": 19
+  }
+}
