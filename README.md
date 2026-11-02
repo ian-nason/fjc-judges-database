@@ -17,11 +17,11 @@ and other federal judicial service. Companion to [fjc](https://github.com/ian-na
 
 `nid` links the six tables within this directory. Child tables have several rows per judge, so count distinct `nid` values for people and appointment rows for service records. For CourtListener, join `courtlistener.judges.fjc_id` to this database's `judges.jid`, not `nid`.
 
-`v_current_judges` lists appointments with no termination date as recorded in the October 17, 2026 snapshot (active and senior service). It is not a live roster. Columns and null rates: [DICTIONARY.md](DICTIONARY.md).
+`v_current_judges` lists appointments with no termination date as recorded in the source snapshot (November 2, 2026 for this local candidate) (active and senior service). It is not a live roster. Columns and null rates: [DICTIONARY.md](DICTIONARY.md).
 
 ## Quick start
 
-The database file is 3.5 MiB on disk.
+The refreshed database file is approximately 3.3 MiB on disk.
 
 Install/upgrade Python with `python -m pip install --upgrade datapond` (the examples use 0.1.5), or install released R datapond from [CRAN](https://cran.r-project.org/package=datapond) with `install.packages("datapond")`. R 0.1.1 remains a separate development version. Python 0.1.1 cannot attach the hyphenated `fjc-judges` ID; upgrade before running this example.
 
@@ -56,11 +56,12 @@ FROM federal_judicial_service WHERE nomination_date >= '1981-01-01' GROUP BY 1 O
 
 ## November 2, 2026 local refresh candidate
 
-The isolated candidate in `data/fjc-judges-2026-11-02.duckdb` contains 37,797 rows
+The isolated candidate in `data/review-v2/fjc-judges.duckdb` contains 37,797 rows
 across the same six tables and 4,077 judges. Four of seven export hashes differ
 from the **published October 17 source manifest** (five differ from the older local
 raw cache). Latest commission date advances from October 2 to October 22, 2026.
-All 14 data checks and ten regression tests pass. This candidate has not been uploaded.
+The checked build requires exact snapshot counts and dates, all 15 builder checks,
+and a publisher-compatible validation report. Regression and client receipts are in `evidence/`. This candidate has not been uploaded.
 
 Exact source pins, sizes and prior published hashes are in
 [`docs/source-lock-2026-11-02.json`](docs/source-lock-2026-11-02.json); row counts,
@@ -71,9 +72,8 @@ checks SHA-256 and preserves mismatched or incomplete files for review.
 
 ```sh
 python refresh_snapshot.py
-python build_database.py --raw-dir data/raw-2026-11-02 \
-  --output data/fjc-judges-2026-11-02.duckdb --dictionary data/DICTIONARY-2026-11-02.md
-python -m unittest -v test_refresh test_snapshot
+python build_checked.py --raw-dir data/raw-2026-11-02 --output-dir data/review-v2
+python -m unittest -v test_refresh test_snapshot test_publish_checked test_checked
 ```
 
 Use a new output path if the candidate already exists. Public quick-start examples

@@ -73,6 +73,8 @@ def load(con, t: str) -> int:
     chief_columns = {"chief_judge_begin", "chief_judge_end", "chief_judge_2nd_begin", "chief_judge_2nd_end"}
     for h in header:
         if not h.strip() or h.startswith("column"):  # trailing unnamed columns in other-federal-judicial-service.csv
+            if con.execute(f'SELECT count(*) FROM _raw WHERE NULLIF(TRIM("{h}"), \'\') IS NOT NULL').fetchone()[0]:
+                raise ValueError(f'{t}: nonempty unnamed source column')
             continue
         key = norm(h)
         c = RENAME.get(key, key)
@@ -112,6 +114,7 @@ def load(con, t: str) -> int:
 def run_validation(con) -> int:
     ck = Checker("Validation")
     ck.query(con, "judges: nid unique", "SELECT COUNT(*) - COUNT(DISTINCT nid) FROM judges", lambda n: n == 0, str)
+    ck.query(con, "judges: legacy jid unique and populated", "SELECT COUNT(*) - COUNT(DISTINCT jid) FROM judges", lambda n: n == 0, str)
     ck.query(con, "judges: >= 4,000 judges", "SELECT COUNT(*) FROM judges", lambda n: n >= 4000, lambda n: f"{n:,}")
     for t in FILES:
         if t != "judges":

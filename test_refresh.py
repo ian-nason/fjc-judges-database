@@ -28,6 +28,9 @@ class PrecisionTests(unittest.TestCase):
         for value in ['unknown','1982.5','999999999999999999999']:
             self.write('judges',['nid','Death Year'],[['1',value]])
             with self.assertRaisesRegex(ValueError,'unparseable source INTEGER'):b.load(self.c,'judges')
+    def test_nonempty_unnamed_column_stops(self):
+        self.write('judges',['nid',''],[['1','unexpected']])
+        with self.assertRaisesRegex(ValueError,'nonempty unnamed'):b.load(self.c,'judges')
     def test_missing_sources_do_not_create_database(self):
         output=self.root/'missing.duckdb'
         result=subprocess.run([sys.executable,str(REPO/'build_database.py'),'--raw-dir',str(self.root),'--output',str(output),'--dictionary',str(self.root/'dictionary.md')],capture_output=True,text=True,timeout=10)

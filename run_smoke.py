@@ -6,9 +6,10 @@ parser=argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--python',default=sys.executable,help='Python with the released datapond client installed')
 parser.add_argument('--rscript',default='Rscript')
 parser.add_argument('--r-library',default='',help='Optional existing R library containing datapond')
+parser.add_argument('--db',type=Path,default=ROOT/'data/fjc-judges-2026-11-02.duckdb')
 args=parser.parse_args()
 OUT=ROOT/'evidence';OUT.mkdir(exist_ok=True)
-DB=ROOT/'data/fjc-judges-2026-11-02.duckdb'
+DB=args.db
 COUNTS={'requests':0,'bytes_sent':0,'ranges':0}
 class Handler(http.server.BaseHTTPRequestHandler):
  def log_message(self,*args):pass
@@ -17,7 +18,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
  def serve(self,body):
   COUNTS['requests']+=1
   if self.path=='/registry.json':
-   data=json.dumps({'databases':[{'id':'fjc-judges','name':'SAHIE local review','size_gb':DB.stat().st_size/1e9,'attach_url':f'http://127.0.0.1:{self.server.server_port}/fjc-judges.duckdb'}]}).encode()
+   data=json.dumps({'databases':[{'id':'fjc-judges','name':'FJC local review','size_gb':DB.stat().st_size/1e9,'attach_url':f'http://127.0.0.1:{self.server.server_port}/fjc-judges.duckdb'}]}).encode()
    self.send_response(200);self.send_header('Content-Type','application/json');self.send_header('Content-Length',str(len(data)));self.end_headers()
    if body:self.wfile.write(data)
    return
