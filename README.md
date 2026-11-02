@@ -56,7 +56,7 @@ FROM federal_judicial_service WHERE nomination_date >= '1981-01-01' GROUP BY 1 O
 
 ## November 2, 2026 local refresh candidate
 
-The isolated candidate in `data/review-v2/fjc-judges.duckdb` contains 37,797 rows
+The isolated candidate in `data/review-v3/fjc-judges.duckdb` contains 37,797 rows
 across the same six tables and 4,077 judges. Four of seven export hashes differ
 from the **published October 17 source manifest** (five differ from the older local
 raw cache). Latest commission date advances from October 2 to October 22, 2026.
@@ -72,7 +72,7 @@ checks SHA-256 and preserves mismatched or incomplete files for review.
 
 ```sh
 python refresh_snapshot.py
-python build_checked.py --raw-dir data/raw-2026-11-02 --output-dir data/review-v2
+python build_checked.py --raw-dir data/raw-2026-11-02 --output-dir data/review-v3
 python -m unittest -v test_refresh test_snapshot test_publish_checked test_checked
 ```
 
