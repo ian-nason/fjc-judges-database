@@ -1,0 +1,130 @@
+{
+  "source_snapshot": "2026-11-16",
+  "sources": [
+    {
+      "file": "judges.csv",
+      "url": "https://www.fjc.gov/sites/default/files/history/judges.csv",
+      "bytes": 5457541,
+      "sha256": "2f258e46e6c52fa0847a4eb549c16780e1cc42f0a1786ca0da40e7bc34d911f9"
+    },
+    {
+      "file": "demographics.csv",
+      "url": "https://www.fjc.gov/sites/default/files/history/demographics.csv",
+      "bytes": 492384,
+      "sha256": "e2291d0213f822b53b969cb2a9c47e00f8029b56d1a2d7c2c56145469e05f5cf"
+    },
+    {
+      "file": "education.csv",
+      "url": "https://www.fjc.gov/sites/default/files/history/education.csv",
+      "bytes": 682232,
+      "sha256": "c3a0d82269d1ba417c32c9d30015ed048efb98dcde2ba545798bccfd74ffa3c9"
+    },
+    {
+      "file": "federal-judicial-service.csv",
+      "url": "https://www.fjc.gov/sites/default/files/history/federal-judicial-service.csv",
+      "bytes": 1639507,
+      "sha256": "1da52b825d810d08a2d596f5cf43786aa82abadafca6b9e2b15ce95171cfb311"
+    },
+    {
+      "file": "other-federal-judicial-service.csv",
+      "url": "https://www.fjc.gov/sites/default/files/history/other-federal-judicial-service.csv",
+      "bytes": 142447,
+      "sha256": "81d66b38f5b75a28f3877abb163001117a3a506be0b98afea8488ab1d723d05f"
+    },
+    {
+      "file": "other-nominations-recess.csv",
+      "url": "https://www.fjc.gov/sites/default/files/history/other-nominations-recess.csv",
+      "bytes": 119012,
+      "sha256": "cc4832c17fda4bcfd528b2d0d5da255b81f1b3105f981b573b8ff419f71745b8"
+    },
+    {
+      "file": "professional-career.csv",
+      "url": "https://www.fjc.gov/sites/default/files/history/professional-career.csv",
+      "bytes": 1956827,
+      "sha256": "4dc88c80b0762c2b9ce2523a9e169b348cbbd2710d0ff4fb1c3b6091dacf157b"
+    }
+  ],
+  "tables": {
+    "judges": 4078,
+    "federal_judicial_service": 4778,
+    "education": 8161,
+    "professional_career": 19335,
+    "other_federal_judicial_service": 618,
+    "other_nominations_recess": 837
+  },
+  "rows": 37807,
+  "validation": {
+    "status": "validated",
+    "sha256": "b39a7a128eec777cf6c89fc43ca1cf944869df5213a6a5d81c05dd2639ac3f02",
+    "bytes": 3682304,
+    "counts": {
+      "judges": {
+        "new": 4078
+      },
+      "federal_judicial_service": {
+        "new": 4778
+      },
+      "education": {
+        "new": 8161
+      },
+      "professional_career": {
+        "new": 19335
+      },
+      "other_federal_judicial_service": {
+        "new": 618
+      },
+      "other_nominations_recess": {
+        "new": 837
+      }
+    },
+    "queries": {
+      "dates": [
+        "1789-09-26",
+        "2026-10-22"
+      ]
+    }
+  },
+  "independent_source_row_reconciliation": [
+    {
+      "table": "judges",
+      "source_rows": 4078,
+      "stored_rows": 4078,
+      "equal": true
+    },
+    {
+      "table": "federal_judicial_service",
+      "source_rows": 4778,
+      "stored_rows": 4778,
+      "equal": true
+    },
+    {
+      "table": "education",
+      "source_rows": 8161,
+      "stored_rows": 8161,
+      "equal": true
+    },
+    {
+      "table": "professional_career",
+      "source_rows": 19335,
+      "stored_rows": 19335,
+      "equal": true
+    },
+    {
+      "table": "other_federal_judicial_service",
+      "source_rows": 618,
+      "stored_rows": 618,
+      "equal": true
+    },
+    {
+      "table": "other_nominations_recess",
+      "source_rows": 837,
+      "stored_rows": 837,
+      "equal": true
+    }
+  ],
+  "tests": {
+    "unit_tests": 21,
+    "builder_checks": 15
+  },
+  "base_github_revision": "97b0d24bd4e25febbf34195055f5e3014c14bedf"
+}

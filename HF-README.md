@@ -20,27 +20,99 @@ size_categories:
 
 # Federal Judges Biographical Database (FJC)
 
-Every Article III federal judge since 1789 from the Federal Judicial Center's Biographical
-Directory: demographics, every appointment with its nomination -> confirmation -> commission
-timeline, chief-judge and senior-status dates, education, career, and other federal judicial
-service. Six normalised tables joined on `nid`, plus `v_current_judges`.
-Source snapshot: November 2, 2026. Latest commission: October 22, 2026.
-Chief-judge year columns and raw birth/degree-year text
-preserve source precision; no first-of-year dates are invented.
-Appointment counts are not distinct-judge counts. `v_current_judges` is current only as of this snapshot.
-Within this database join on `nid`; CourtListener `judges.fjc_id` joins this directory's `judges.jid`.
-**37,797 rows across 6 tables.**
+Biographies and appointments of 4,078 Article III federal judges, from 1789 through the FJC source snapshot of November 16, 2026. Use the directory to study appointment timelines, education and careers. The six tables include 4,778 appointment records; count judges separately from appointments. The current-judges view reflects this snapshot, not a live roster.
+
+<a id="quick-start"></a>
+
+## Start querying
+
+Compare appointment counts and average days from nomination to confirmation by appointing president, for nominations from 1981 onward. Counts are appointments, not distinct judges; the average uses records with both dates.
+
+Choose R or Python. Install datapond once: use `install.packages("datapond")` in R, or run `python -m pip install datapond` in a terminal.
+
+### R
+
+```r
+library(datapond)
+con <- dp_connect("fjc-judges")
+tryCatch({
+  DBI::dbExecute(con, "SET threads=1")
+  DBI::dbExecute(con, "SET memory_limit='128MiB'")
+  DBI::dbExecute(con, "SET max_temp_directory_size='0B'")
+  print(DBI::dbGetQuery(con, "SELECT appointing_president, COUNT(*) AS appointments, ROUND(AVG(confirmation_date - nomination_date)) AS avg_days_to_confirm
+FROM federal_judicial_service WHERE nomination_date >= '1981-01-01'
+GROUP BY 1 ORDER BY MIN(nomination_date)"))
+}, finally = dp_disconnect(con))
+```
+
+### Python
+
+```python
+import datapond
+con = datapond.connect('fjc-judges')
+try:
+    con.execute("SET threads=1")
+    con.execute("SET memory_limit='128MiB'")
+    con.execute("SET max_temp_directory_size='0B'")
+    print(con.execute("""SELECT appointing_president, COUNT(*) AS appointments, ROUND(AVG(confirmation_date - nomination_date)) AS avg_days_to_confirm
+FROM federal_judicial_service WHERE nomination_date >= '1981-01-01'
+GROUP BY 1 ORDER BY MIN(nomination_date)""").fetchall())
+finally:
+    con.close()
+```
+
+Queries run on your computer and read the byte ranges they need. A small result can still require a large scan. These examples limit DuckDB to one thread and a 128 MiB buffer pool with disk spill disabled; that is not a limit on the entire R or Python process. Larger analyses may need more memory or a local download with enough disk space.
+
+<a id="additional-dataset-notes"></a>
+
+## Tables, fields and joins
+
+See the [data dictionary](https://github.com/ian-nason/fjc-judges-database/blob/main/DICTIONARY.md) for column definitions.
+
+The directory covers every judge who has served on a U.S. Article III court since 1789. **37,807 rows across six tables.** Latest commission date in this snapshot: October 22, 2026.
 
 | Table | Description | Row Count | Column Count |
 |---|---|---|---|
-| `professional_career` | One row per professional-career entry as written by the FJC (clerkships, practice, prior judgeships), in sequence | 19,330 | 4 |
-| `education` | One row per degree: school, degree, year | 8,159 | 7 |
-| `federal_judicial_service` | One row per Article III appointment: court, appointing president and party, ABA rating, seat, nomination, committee, Senate vote and confirmation dates, commission date, chief-judge service, senior status, termination and reason | 4,777 | 34 |
-| `judges` | One row per Article III judge, 1789-present: name, birth and death date/place, gender, race or ethnicity (FJC Biographical Directory) | 4,077 | 19 |
-| `other_nominations_recess` | One row per unsuccessful nomination or recess appointment, as written by the FJC | 836 | 4 |
+| `judges` | One row per Article III judge, 1789-present: name, birth and death date/place, gender, race or ethnicity (FJC Biographical Directory) | 4,078 | 19 |
+| `federal_judicial_service` | One row per Article III appointment: court, appointing president and party, ABA rating, seat, nomination, committee, Senate vote and confirmation dates, commission date, chief-judge service, senior status, termination and reason | 4,778 | 34 |
+| `education` | One row per degree: school, degree, year | 8,161 | 7 |
+| `professional_career` | One row per professional-career entry as written by the FJC (clerkships, practice, prior judgeships), in sequence | 19,335 | 4 |
 | `other_federal_judicial_service` | One row per non-Article III federal judicial post (magistrate judge, bankruptcy judge, territorial court ...) | 618 | 5 |
+| `other_nominations_recess` | One row per unsuccessful nomination or recess appointment, as written by the FJC | 837 | 4 |
 
-## Query it remotely
+`nid` links all six tables. Child tables can have multiple rows per judge: count distinct `nid` values for people and rows of `federal_judicial_service` for appointments. CourtListener `judges.fjc_id` joins this directory’s `judges.jid`, not `nid`.
+
+`v_current_judges` lists active and senior appointments with no termination date as recorded in the November 16, 2026 snapshot; it is not a live roster.
+
+### Date precision
+
+No first-of-year dates are invented for year-only source values.
+
+Chief-judge service exports contain years, not full dates. The four `chief_judge_*_year`
+INTEGER columns retain these values; the existing DATE columns remain NULL for year-only
+entries. This recovers 2,447 populated year values previously lost during conversion.
+`birth_year_raw` and `degree_year_raw` preserve approximate years and ranges such as
+`ca. 1793` and `1949-1951`; the corresponding INTEGER remains NULL when precision is uncertain.
+
+## Researcher caveats
+
+- The FJC updates the export as judges are commissioned or leave; this build is a snapshot
+  (`_metadata.built_at`). A new audited build is needed to refresh it; no automatic refresh is promised.
+- `judges.csv` on the FJC site is the same data denormalised into 225 columns; it is not
+  loaded. The wide-to-long export files are.
+- Free-text tables (`professional_career`, `other_nominations_recess`,
+  `other_federal_judicial_service.description`) are the FJC's prose; parse with care.
+- `seat_id` links successive holders of one seat; it is blank for some historical courts.
+- Dates before 1900 are exact where the FJC records them; `commission_date` is missing for
+  0.7% of appointments (mostly 18th-19th century).
+
+<a id="advanced-access-query-it-remotely"></a>
+
+## Other ways to connect: direct DuckDB SQL
+
+This direct example does not set resource limits; the first R/Python examples above do.
+
+Use a DuckDB SQL client for this alternative connection. The query counts appointment records, not distinct judges; the average uses only non-NULL date differences.
 
 ```sql
 INSTALL httpfs; LOAD httpfs;
@@ -51,14 +123,29 @@ FROM fjc_judges.federal_judicial_service WHERE nomination_date >= '1981-01-01'
 GROUP BY 1 ORDER BY MIN(nomination_date);
 ```
 
-Or with the datapond packages: `pip install datapond` / `install.packages("datapond")`.
-
-Build pipeline and caveats: https://github.com/ian-nason/fjc-judges-database
-Source: https://www.fjc.gov/history/judges (public domain).
-
-
 ## Installation and query limits
 
 Install or upgrade Python datapond (tested 0.1.5), or use CRAN R datapond 0.1.0. R 0.1.1 is a separate development version. Remote queries run on your machine. File size is disk storage, not required RAM; selected columns reduce transfer, but filters and a final `LIMIT` do not guarantee a small scan. A 128 MiB setting limits DuckDB's buffer pool, not the whole Python/R process. Larger queries can fail with spill disabled. Download only when you have room for the file, temporary download bytes and any existing copy.
 
-Count appointment rows separately from distinct judges. Join within this directory on nid; for CourtListener use CourtListener fjc_id = judges.jid.
+<a id="coverage-fields-and-sources"></a>
+
+## Sources and maintenance
+
+### Sources, license and build
+
+Source: [Federal Judicial Center (Biographical Directory of Article III Federal Judges)](https://www.fjc.gov/history/judges/biographical-directory-article-iii-federal-judges-export). License: Public domain.
+
+Build pipeline and caveats: https://github.com/ian-nason/fjc-judges-database
+Source: https://www.fjc.gov/history/judges (public domain).
+
+### November 16, 2026 refresh
+
+The snapshot contains 37,807 rows across six tables, including 4,078 judges and 4,778 Article III appointments. It adds one judge and ten stored rows relative to November 8. The maximum commission date remains October 22, 2026. All seven official CSVs are pinned in `docs/source-lock-2026-11-16.json`; all six loaded CSV row counts reconcile exactly. The existing 21 unit tests and 15 builder checks pass.
+
+The public database is 3682304 bytes; SHA-256 `b39a7a128eec777cf6c89fc43ca1cf944869df5213a6a5d81c05dd2639ac3f02`. Use the immutable catalog URL for reproducibility. The [source bundle](https://huggingface.co/datasets/Nason/fjc-judges-database/resolve/main/release-source-2026-11-16.zip) contains the exact CSVs, code and pins.
+
+```sh
+python rebuild_20261116.py --raw-dir data/raw-2026-11-16 --output-dir artifacts-new
+```
+
+The prior November 8 and November 2 versions remain in Hugging Face history. Rebuilding must reproduce the logical tables; DuckDB bytes can differ by engine version.
