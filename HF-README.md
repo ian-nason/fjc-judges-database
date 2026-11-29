@@ -20,7 +20,7 @@ size_categories:
 
 # Federal Judges Biographical Database (FJC)
 
-Biographies and appointments of 4,078 Article III federal judges, from 1789 through the FJC source snapshot of November 16, 2026. Use the directory to study appointment timelines, education and careers. The six tables include 4,778 appointment records; count judges separately from appointments. The current-judges view reflects this snapshot, not a live roster.
+Biographies and appointments of 4,080 Article III federal judges, from 1789 through the FJC source snapshot of November 26, 2026. Use the directory to study appointment timelines, education and careers. The six tables include 4,782 appointment records; count judges separately from appointments. The current-judges view reflects this snapshot, not a live roster.
 
 <a id="quick-start"></a>
 
@@ -69,20 +69,22 @@ Queries run on your computer and read the byte ranges they need. A small result 
 
 See the [data dictionary](https://github.com/ian-nason/fjc-judges-database/blob/main/DICTIONARY.md) for column definitions.
 
-The directory covers every judge who has served on a U.S. Article III court since 1789. **37,807 rows across six tables.** Latest commission date in this snapshot: October 22, 2026.
+The directory contains FJC records for U.S. Article III judges from 1789 onward. **37,832 rows across six tables.** Latest commission date in this snapshot: November 23, 2026.
 
 | Table | Description | Row Count | Column Count |
 |---|---|---|---|
-| `judges` | One row per Article III judge, 1789-present: name, birth and death date/place, gender, race or ethnicity (FJC Biographical Directory) | 4,078 | 19 |
-| `federal_judicial_service` | One row per Article III appointment: court, appointing president and party, ABA rating, seat, nomination, committee, Senate vote and confirmation dates, commission date, chief-judge service, senior status, termination and reason | 4,778 | 34 |
-| `education` | One row per degree: school, degree, year | 8,161 | 7 |
-| `professional_career` | One row per professional-career entry as written by the FJC (clerkships, practice, prior judgeships), in sequence | 19,335 | 4 |
-| `other_federal_judicial_service` | One row per non-Article III federal judicial post (magistrate judge, bankruptcy judge, territorial court ...) | 618 | 5 |
+| `judges` | One row per Article III judge, 1789-present: name, birth and death date/place, gender, race or ethnicity (FJC Biographical Directory) | 4,080 | 19 |
+| `federal_judicial_service` | One row per Article III appointment: court, appointing president and party, ABA rating, seat, nomination, committee, Senate vote and confirmation dates, commission date, chief-judge service, senior status, termination and reason | 4,782 | 34 |
+| `education` | One row per degree: school, degree, year | 8,165 | 7 |
+| `professional_career` | One row per professional-career entry as written by the FJC (clerkships, practice, prior judgeships), in sequence | 19,349 | 4 |
+| `other_federal_judicial_service` | One row per non-Article III federal judicial post (magistrate judge, bankruptcy judge, territorial court ...) | 619 | 5 |
 | `other_nominations_recess` | One row per unsuccessful nomination or recess appointment, as written by the FJC | 837 | 4 |
 
 `nid` links all six tables. Child tables can have multiple rows per judge: count distinct `nid` values for people and rows of `federal_judicial_service` for appointments. CourtListener `judges.fjc_id` joins this directory’s `judges.jid`, not `nid`.
 
-`v_current_judges` lists active and senior appointments with no termination date as recorded in the November 16, 2026 snapshot; it is not a live roster.
+The join is incomplete. In the September 30, 2026 CourtListener snapshot, 3,710 of this directory's 4,080 judges match; only 132 of 500 FJC judges first commissioned in August 2016 or later match. Use a left join to keep unmatched FJC judges. The FJC sometimes supplies the same value in both ID columns; that is not a reason to join on `nid` instead.
+
+`v_current_judges` lists active and senior appointments with no termination date as recorded in the November 26, 2026 snapshot; it is not a live roster.
 
 ### Date precision
 
@@ -125,7 +127,7 @@ GROUP BY 1 ORDER BY MIN(nomination_date);
 
 ## Installation and query limits
 
-Install or upgrade Python datapond (tested 0.1.5), or use CRAN R datapond 0.1.0. R 0.1.1 is a separate development version. Remote queries run on your machine. File size is disk storage, not required RAM; selected columns reduce transfer, but filters and a final `LIMIT` do not guarantee a small scan. A 128 MiB setting limits DuckDB's buffer pool, not the whole Python/R process. Larger queries can fail with spill disabled. Download only when you have room for the file, temporary download bytes and any existing copy.
+Install or upgrade Python datapond (tested 0.1.7), or use CRAN R datapond 0.1.1. Remote queries run on your machine. File size is disk storage, not required RAM; selected columns reduce transfer, but filters and a final `LIMIT` do not guarantee a small scan. A 128 MiB setting limits DuckDB's buffer pool, not the whole Python/R process. Larger queries can fail with spill disabled. Download only when you have room for the file, temporary download bytes and any existing copy.
 
 <a id="coverage-fields-and-sources"></a>
 
@@ -137,6 +139,14 @@ Source: [Federal Judicial Center (Biographical Directory of Article III Federal 
 
 Build pipeline and caveats: https://github.com/ian-nason/fjc-judges-database
 Source: https://www.fjc.gov/history/judges (public domain).
+
+### November 26, 2026 refresh
+
+The refreshed source exports yield **37,832 rows across six tables**: 4,080 judge records and 4,782 appointment records. Compared with the November 16 snapshot, this adds 25 stored rows, two judge records and four appointment records; no judge or appointment keys were removed. The latest recorded commission is November 23, 2026. The schemas are unchanged, and the six loaded table counts reconcile exactly to the source CSVs.
+
+All seven source CSVs are identified by SHA-256 in the source lock. The build passed 21 unit tests and 15 builder checks. Released Python datapond 0.1.7 and R datapond 0.1.1 both opened and queried the exact candidate locally. Other dependent platforms are not implied by these tests. The prior snapshot remains available by its immutable revision.
+
+See the [source and validation record](sources-2026-11-26.json) and the [reproducible source bundle](release-source-2026-11-26.zip). Query the DuckDB file directly or use the R and Python examples above; the Hugging Face Dataset Viewer does not preview this DuckDB artifact.
 
 ### November 16, 2026 refresh
 
