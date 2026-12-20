@@ -20,11 +20,43 @@ size_categories:
 
 # Federal Judges Biographical Database (FJC)
 
-Biographies and appointments of 4,080 Article III federal judges, from 1789 through the FJC source snapshot of November 26, 2026. Use the directory to study appointment timelines, education and careers. The six tables include 4,782 appointment records; count judges separately from appointments. The current-judges view reflects this snapshot, not a live roster.
+Biographies and appointments of 4,098 Article III federal judges, from 1789 through the
+FJC source snapshot of December 20, 2026. Use the directory to study appointment timelines,
+education and careers. The six tables include 4,800 appointment records; count judges
+separately from appointments. The current-judges view reflects this snapshot, not a live roster.
+Latest commission date in this snapshot: December 11, 2026.
+**38,055 rows across 6 tables.**
+
+| Table | Description | Row Count | Column Count |
+|---|---|---|---|
+| `professional_career` | One row per professional-career entry as written by the FJC (clerkships, practice, prior judgeships), in sequence | 19,495 | 4 |
+| `education` | One row per degree: school, degree, year | 8,204 | 7 |
+| `federal_judicial_service` | One row per Article III appointment: court, appointing president and party, ABA rating, seat, nomination, committee, Senate vote and confirmation dates, commission date, chief-judge service, senior status, termination and reason | 4,800 | 34 |
+| `judges` | One row per Article III judge, 1789-present: name, birth and death date/place, gender, race or ethnicity (FJC Biographical Directory) | 4,098 | 19 |
+| `other_nominations_recess` | One row per unsuccessful nomination or recess appointment, as written by the FJC | 837 | 4 |
+| `other_federal_judicial_service` | One row per non-Article III federal judicial post (magistrate judge, bankruptcy judge, territorial court ...) | 621 | 5 |
+
+## Query it remotely
+
+```sql
+INSTALL httpfs; LOAD httpfs;
+ATTACH 'https://huggingface.co/datasets/Nason/fjc-judges-database/resolve/8924391528a4de874b55770e057690597ed42160/fjc-judges.duckdb' AS fjc_judges (READ_ONLY);
+
+SELECT appointing_president, COUNT(*) AS appointments, ROUND(AVG(confirmation_date - nomination_date)) AS avg_days_to_confirm
+FROM fjc_judges.federal_judicial_service WHERE nomination_date >= '1981-01-01'
+GROUP BY 1 ORDER BY MIN(nomination_date);
+```
+
+Or with the datapond clients: Python `pip install datapond`, R `install.packages("datapond")`.
+
+This card is pinned to release revision `8924391528a4de874b55770e057690597ed42160`: [`fjc-judges.duckdb`](https://huggingface.co/datasets/Nason/fjc-judges-database/resolve/8924391528a4de874b55770e057690597ed42160/fjc-judges.duckdb), [`DICTIONARY.md`](https://huggingface.co/datasets/Nason/fjc-judges-database/resolve/8924391528a4de874b55770e057690597ed42160/DICTIONARY.md), [`release-manifest.json`](https://huggingface.co/datasets/Nason/fjc-judges-database/resolve/8924391528a4de874b55770e057690597ed42160/release-manifest.json).
+
+The query above counts appointment records, not distinct judges; the average uses only
+non-NULL date differences. It does not set resource limits; the datapond examples below do.
 
 <a id="quick-start"></a>
 
-## Start querying
+## Start querying with the datapond clients
 
 Compare appointment counts and average days from nomination to confirmation by appointing president, for nominations from 1981 onward. Counts are appointments, not distinct judges; the average uses records with both dates.
 
@@ -69,22 +101,11 @@ Queries run on your computer and read the byte ranges they need. A small result 
 
 See the [data dictionary](https://github.com/ian-nason/fjc-judges-database/blob/main/DICTIONARY.md) for column definitions.
 
-The directory contains FJC records for U.S. Article III judges from 1789 onward. **37,832 rows across six tables.** Latest commission date in this snapshot: November 23, 2026.
+`nid` links all six tables. Child tables can have multiple rows per judge: count distinct `nid` values for people and rows of `federal_judicial_service` for appointments. CourtListener `judges.fjc_id` joins this directory's `judges.jid`, not `nid`.
 
-| Table | Description | Row Count | Column Count |
-|---|---|---|---|
-| `judges` | One row per Article III judge, 1789-present: name, birth and death date/place, gender, race or ethnicity (FJC Biographical Directory) | 4,080 | 19 |
-| `federal_judicial_service` | One row per Article III appointment: court, appointing president and party, ABA rating, seat, nomination, committee, Senate vote and confirmation dates, commission date, chief-judge service, senior status, termination and reason | 4,782 | 34 |
-| `education` | One row per degree: school, degree, year | 8,165 | 7 |
-| `professional_career` | One row per professional-career entry as written by the FJC (clerkships, practice, prior judgeships), in sequence | 19,349 | 4 |
-| `other_federal_judicial_service` | One row per non-Article III federal judicial post (magistrate judge, bankruptcy judge, territorial court ...) | 619 | 5 |
-| `other_nominations_recess` | One row per unsuccessful nomination or recess appointment, as written by the FJC | 837 | 4 |
+The join is incomplete. In the September 30, 2026 CourtListener snapshot, 3,710 of the November 26, 2026 directory's 4,080 judges matched; only 132 of 500 FJC judges first commissioned in August 2016 or later matched. Use a left join to keep unmatched FJC judges. The FJC sometimes supplies the same value in both ID columns; that is not a reason to join on `nid` instead.
 
-`nid` links all six tables. Child tables can have multiple rows per judge: count distinct `nid` values for people and rows of `federal_judicial_service` for appointments. CourtListener `judges.fjc_id` joins this directory’s `judges.jid`, not `nid`.
-
-The join is incomplete. In the September 30, 2026 CourtListener snapshot, 3,710 of this directory's 4,080 judges match; only 132 of 500 FJC judges first commissioned in August 2016 or later match. Use a left join to keep unmatched FJC judges. The FJC sometimes supplies the same value in both ID columns; that is not a reason to join on `nid` instead.
-
-`v_current_judges` lists active and senior appointments with no termination date as recorded in the November 26, 2026 snapshot; it is not a live roster.
+`v_current_judges` lists active and senior appointments with no termination date as recorded in the December 20, 2026 snapshot; it is not a live roster.
 
 ### Date precision
 
@@ -92,7 +113,7 @@ No first-of-year dates are invented for year-only source values.
 
 Chief-judge service exports contain years, not full dates. The four `chief_judge_*_year`
 INTEGER columns retain these values; the existing DATE columns remain NULL for year-only
-entries. This recovers 2,447 populated year values previously lost during conversion.
+entries. This retains 2,455 populated year values that would otherwise be lost during conversion.
 `birth_year_raw` and `degree_year_raw` preserve approximate years and ranges such as
 `ca. 1793` and `1949-1951`; the corresponding INTEGER remains NULL when precision is uncertain.
 
@@ -106,28 +127,12 @@ entries. This recovers 2,447 populated year values previously lost during conver
   `other_federal_judicial_service.description`) are the FJC's prose; parse with care.
 - `seat_id` links successive holders of one seat; it is blank for some historical courts.
 - Dates before 1900 are exact where the FJC records them; `commission_date` is missing for
-  0.7% of appointments (mostly 18th-19th century).
-
-<a id="advanced-access-query-it-remotely"></a>
-
-## Other ways to connect: direct DuckDB SQL
-
-This direct example does not set resource limits; the first R/Python examples above do.
-
-Use a DuckDB SQL client for this alternative connection. The query counts appointment records, not distinct judges; the average uses only non-NULL date differences.
-
-```sql
-INSTALL httpfs; LOAD httpfs;
-ATTACH 'https://huggingface.co/datasets/Nason/fjc-judges-database/resolve/main/fjc-judges.duckdb' AS fjc_judges (READ_ONLY);
-
-SELECT appointing_president, COUNT(*) AS appointments, ROUND(AVG(confirmation_date - nomination_date)) AS avg_days_to_confirm
-FROM fjc_judges.federal_judicial_service WHERE nomination_date >= '1981-01-01'
-GROUP BY 1 ORDER BY MIN(nomination_date);
-```
+  1.0% of appointments (mostly 18th-19th century, plus appointees confirmed but not yet
+  commissioned when the snapshot was taken).
 
 ## Installation and query limits
 
-Install or upgrade Python datapond (tested 0.1.7), or use CRAN R datapond 0.1.1. Remote queries run on your machine. File size is disk storage, not required RAM; selected columns reduce transfer, but filters and a final `LIMIT` do not guarantee a small scan. A 128 MiB setting limits DuckDB's buffer pool, not the whole Python/R process. Larger queries can fail with spill disabled. Download only when you have room for the file, temporary download bytes and any existing copy.
+Install or upgrade the Python datapond package with `python -m pip install --upgrade datapond`, or install released R datapond from [CRAN](https://cran.r-project.org/package=datapond). Remote queries run on your machine. File size is disk storage, not required RAM; selected columns reduce transfer, but filters and a final `LIMIT` do not guarantee a small scan. A 128 MiB setting limits DuckDB's buffer pool, not the whole Python/R process. Larger queries can fail with spill disabled. Download only when you have room for the file, temporary download bytes and any existing copy.
 
 <a id="coverage-fields-and-sources"></a>
 
@@ -138,24 +143,15 @@ Install or upgrade Python datapond (tested 0.1.7), or use CRAN R datapond 0.1.1.
 Source: [Federal Judicial Center (Biographical Directory of Article III Federal Judges)](https://www.fjc.gov/history/judges/biographical-directory-article-iii-federal-judges-export). License: Public domain.
 
 Build pipeline and caveats: https://github.com/ian-nason/fjc-judges-database
-Source: https://www.fjc.gov/history/judges (public domain).
+
+### December 20, 2026 refresh
+
+The refreshed source exports yield **38,055 rows across six tables**: 4,098 judge records and 4,800 appointment records. Compared with the November 26 snapshot, this adds 223 stored rows and 18 judge records with their 18 appointment records; no judge or appointment keys were removed. Five of the added judges were commissioned on December 11, 2026; the other 13 appointment records have no commission date yet. The latest recorded commission is December 11, 2026. Six of the seven source CSVs changed; `other-nominations-recess.csv` is byte-identical to the November 26 source and its table is row-identical to the prior release. The schemas are unchanged, and the six loaded table counts reconcile exactly to the source CSVs.
+
+All seven source CSVs are identified by SHA-256 in `release-manifest.json` (this revision) and in the GitHub repository's `docs/source-lock-2026-12-20.json`. The build passed 21 unit tests and 15 builder checks. The release was published and hash-verified at its pinned revision by datapond-build 0.1.5; prior snapshots remain available by their immutable revisions.
 
 ### November 26, 2026 refresh
 
-The refreshed source exports yield **37,832 rows across six tables**: 4,080 judge records and 4,782 appointment records. Compared with the November 16 snapshot, this adds 25 stored rows, two judge records and four appointment records; no judge or appointment keys were removed. The latest recorded commission is November 23, 2026. The schemas are unchanged, and the six loaded table counts reconcile exactly to the source CSVs.
+The source exports yielded **37,832 rows across six tables**: 4,080 judge records and 4,782 appointment records, with commissions through November 23, 2026. See the [source and validation record](https://huggingface.co/datasets/Nason/fjc-judges-database/resolve/64fb39660fbf1795521c5fbcf86371bbe19be907/sources-2026-11-26.json) and the [reproducible source bundle](https://huggingface.co/datasets/Nason/fjc-judges-database/resolve/64fb39660fbf1795521c5fbcf86371bbe19be907/release-source-2026-11-26.zip). Query the DuckDB file directly or use the R and Python examples above; the Hugging Face Dataset Viewer does not preview this DuckDB artifact.
 
-All seven source CSVs are identified by SHA-256 in the source lock. The build passed 21 unit tests and 15 builder checks. Released Python datapond 0.1.7 and R datapond 0.1.1 both opened and queried the exact candidate locally. Other dependent platforms are not implied by these tests. The prior snapshot remains available by its immutable revision.
-
-See the [source and validation record](sources-2026-11-26.json) and the [reproducible source bundle](release-source-2026-11-26.zip). Query the DuckDB file directly or use the R and Python examples above; the Hugging Face Dataset Viewer does not preview this DuckDB artifact.
-
-### November 16, 2026 refresh
-
-The snapshot contains 37,807 rows across six tables, including 4,078 judges and 4,778 Article III appointments. It adds one judge and ten stored rows relative to November 8. The maximum commission date remains October 22, 2026. All seven official CSVs are pinned in `docs/source-lock-2026-11-16.json`; all six loaded CSV row counts reconcile exactly. The existing 21 unit tests and 15 builder checks pass.
-
-The public database is 3682304 bytes; SHA-256 `b39a7a128eec777cf6c89fc43ca1cf944869df5213a6a5d81c05dd2639ac3f02`. Use the immutable catalog URL for reproducibility. The [source bundle](https://huggingface.co/datasets/Nason/fjc-judges-database/resolve/main/release-source-2026-11-16.zip) contains the exact CSVs, code and pins.
-
-```sh
-python rebuild_20261116.py --raw-dir data/raw-2026-11-16 --output-dir artifacts-new
-```
-
-The prior November 8 and November 2 versions remain in Hugging Face history. Rebuilding must reproduce the logical tables; DuckDB bytes can differ by engine version.
+Earlier November and October 2026 versions remain in Hugging Face history. Rebuilding must reproduce the logical tables; DuckDB bytes can differ by engine version.
