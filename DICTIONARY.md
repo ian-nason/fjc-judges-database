@@ -9,7 +9,7 @@ Chief-judge service is often year-only: use the four chief_judge_*_year columns.
 
 One row per Article III judge, 1789-present: name, birth and death date/place, gender, race or ethnicity (FJC Biographical Directory)
 
-Rows: 4,080
+Rows: 4,098
 
 | Column | Type | Nulls | Example | Join |
 |--------|------|-------|---------|------|
@@ -17,18 +17,18 @@ Rows: 4,080
 | jid | INTEGER | 0.0% | 1 | Legacy FJC judge id (judges table only) |
 | last_name | VARCHAR | 0.0% | Abelson |  |
 | first_name | VARCHAR | 0.0% | A. |  |
-| middle_name | VARCHAR | 12.3% | A. |  |
-| suffix | VARCHAR | 90.3% | II |  |
-| birth_month | INTEGER | 42.1% | 1 |  |
-| birth_day | INTEGER | 42.1% | 1 |  |
+| middle_name | VARCHAR | 12.2% | A. |  |
+| suffix | VARCHAR | 90.4% | II |  |
+| birth_month | INTEGER | 42.3% | 1 |  |
+| birth_day | INTEGER | 42.3% | 1 |  |
 | birth_year | INTEGER | 0.0% | 1732 |  |
 | birth_city | VARCHAR | 0.6% | (Belmont), Philadelphia |  |
 | birth_state | VARCHAR | 0.0% | AK |  |
-| death_month | INTEGER | 41.4% | 1 |  |
-| death_day | INTEGER | 41.5% | 1 |  |
-| death_year | INTEGER | 41.4% | 1790 |  |
-| death_city | VARCHAR | 58.5% | (Belmont), Philadelphia |  |
-| death_state | VARCHAR | 58.3% | AK |  |
+| death_month | INTEGER | 41.6% | 1 |  |
+| death_day | INTEGER | 41.7% | 1 |  |
+| death_year | INTEGER | 41.6% | 1790 |  |
+| death_city | VARCHAR | 58.7% | (Belmont), Philadelphia |  |
+| death_state | VARCHAR | 58.5% | AK |  |
 | gender | VARCHAR | 0.0% | Declined to Report |  |
 | race_or_ethnicity | VARCHAR | 0.0% | African American |  |
 | birth_year_raw | VARCHAR | 0.0% | 1732 |  |
@@ -37,7 +37,7 @@ Rows: 4,080
 
 One row per Article III appointment: court, appointing president and party, ABA rating, seat, nomination, committee, Senate vote and confirmation dates, commission date, chief-judge service, senior status, termination and reason
 
-Rows: 4,782
+Rows: 4,800
 
 | Column | Type | Nulls | Example | Join |
 |--------|------|-------|---------|------|
@@ -52,25 +52,25 @@ Rows: 4,782
 | reappointing_president | VARCHAR | 99.8% | Calvin Coolidge |  |
 | party_of_reappointing_president | VARCHAR | 99.8% | Republican |  |
 | aba_rating | VARCHAR | 40.9% | Exceptionally Well Qualified |  |
-| seat_id | VARCHAR | 0.1% | 1801CC10101 | Court seat identifier; successive holders of one seat share it |
-| statute_authorizing_new_seat | VARCHAR | 76.0% | 1 Stat. 126 |  |
+| seat_id | VARCHAR | 0.3% | 1801CC10101 | Court seat identifier; successive holders of one seat share it |
+| statute_authorizing_new_seat | VARCHAR | 76.1% | 1 Stat. 126 |  |
 | recess_appointment_date | DATE | 93.1% | 1789-11-18 |  |
 | nomination_date | DATE | 3.4% | 1789-09-24 |  |
 | committee_referral_date | DATE | 7.4% | 1826-05-08 |  |
-| hearing_date | DATE | 35.6% | 1890-02-17 |  |
+| hearing_date | DATE | 35.5% | 1890-02-17 |  |
 | judiciary_committee_action | VARCHAR | 3.4% | No Committee before December 10, 1816 |  |
 | committee_action_date | DATE | 7.8% | 1826-05-22 |  |
 | senate_vote_type | VARCHAR | 3.8% | Roll Call |  |
-| ayes_nays | VARCHAR | 77.9% | 10//14 |  |
+| ayes_nays | VARCHAR | 77.7% | 10//14 |  |
 | confirmation_date | DATE | 4.0% | 1789-09-25 |  |
-| commission_date | DATE | 0.7% | 1789-09-26 |  |
+| commission_date | DATE | 1.0% | 1789-09-26 |  |
 | chief_judge_begin | DATE | 100.0% |  |  |
 | chief_judge_end | DATE | 100.0% |  |  |
 | chief_judge_2nd_begin | DATE | 100.0% |  |  |
 | chief_judge_2nd_end | DATE | 100.0% |  |  |
-| senior_status_date | DATE | 56.5% | 1919-10-06 |  |
-| termination | VARCHAR | 30.8% | Abolition of Court |  |
-| termination_date | DATE | 30.8% | 1790-05-18 |  |
+| senior_status_date | DATE | 56.7% | 1919-10-06 |  |
+| termination | VARCHAR | 31.0% | Abolition of Court |  |
+| termination_date | DATE | 31.0% | 1790-05-18 |  |
 | chief_judge_begin_year | INTEGER | 73.4% | 1801 |  |
 | chief_judge_end_year | INTEGER | 75.6% | 1802 |  |
 | chief_judge_2nd_begin_year | INTEGER | 99.9% | 1966 |  |
@@ -80,7 +80,7 @@ Rows: 4,782
 
 One row per degree: school, degree, year
 
-Rows: 8,165
+Rows: 8,204
 
 | Column | Type | Nulls | Example | Join |
 |--------|------|-------|---------|------|
@@ -90,13 +90,13 @@ Rows: 8,165
 | school | VARCHAR | 0.0% | Abilene Christian University |  |
 | degree | VARCHAR | 12.1% | A.A. |  |
 | degree_year | INTEGER | 4.0% | 1751 |  |
-| degree_year_raw | VARCHAR | 4.0% | 1751 |  |
+| degree_year_raw | VARCHAR | 3.9% | 1751 |  |
 
 ## professional_career
 
 One row per professional-career entry as written by the FJC (clerkships, practice, prior judgeships), in sequence
 
-Rows: 19,349
+Rows: 19,495
 
 | Column | Type | Nulls | Example | Join |
 |--------|------|-------|---------|------|
@@ -109,7 +109,7 @@ Rows: 19,349
 
 One row per non-Article III federal judicial post (magistrate judge, bankruptcy judge, territorial court ...)
 
-Rows: 619
+Rows: 621
 
 | Column | Type | Nulls | Example | Join |
 |--------|------|-------|---------|------|

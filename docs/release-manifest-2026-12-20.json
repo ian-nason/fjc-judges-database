@@ -1,0 +1,119 @@
+{
+  "attach_file": "fjc-judges.duckdb",
+  "build": {
+    "built_at": "2026-12-20T17:19:51Z",
+    "command": "/home/inason/datapond-maintenance/datapond-build/src/datapond_build/publish.py --db /home/inason/datapond-scratch/run-20261220-fable/fjc-judges/fjc-judges.duckdb --card card.yaml --dictionary DICTIONARY.md --dataset-id fjc-judges --source-manifest docs/source-lock-2026-12-20.json --data-date-range 1789-2026 --manifest-out /home/inason/datapond-scratch/run-20261220-fable/fjc-judges/release-manifest.json",
+    "environment": "python 3.12.3, duckdb 1.5.5, Linux x86_64",
+    "git_commit": "bcb1c68f0a72835a8fb74cf18533fd9239082a61"
+  },
+  "coverage": {
+    "data_date_range": "1789-2026"
+  },
+  "dataset_id": "fjc-judges",
+  "dictionary_file": "DICTIONARY.md",
+  "files": [
+    {
+      "bytes": 3682304,
+      "name": "fjc-judges.duckdb",
+      "role": "database",
+      "sha256": "2fc625a8cf77c028e35e9513b66f8b5d6c8269e17d04a23c7696199b96cacd78"
+    },
+    {
+      "bytes": 6441,
+      "name": "DICTIONARY.md",
+      "role": "dictionary",
+      "sha256": "365d5e9dd0189758736f31b06cef40197d68e4e4e2eb655d97b19091c667b4b6"
+    }
+  ],
+  "hf_repo": "Nason/fjc-judges-database",
+  "manifest_version": 1,
+  "rights": {
+    "license": "other",
+    "license_link": "https://www.fjc.gov/history/judges",
+    "license_name": "public-domain"
+  },
+  "schema": {
+    "table_rows": {
+      "education": 8204,
+      "federal_judicial_service": 4800,
+      "judges": 4098,
+      "other_federal_judicial_service": 621,
+      "other_nominations_recess": 837,
+      "professional_career": 19495
+    },
+    "tables": 6,
+    "total_rows": 38055
+  },
+  "sources": {
+    "retrieved_utc": "2026-12-20",
+    "source_snapshot": "2026-12-20",
+    "sources": [
+      {
+        "bytes": 5489618,
+        "file": "judges.csv",
+        "last_modified": "Sun, 20 Dec 2026 06:05:18 GMT",
+        "sha256": "c89dd3b7270d22b573c7b9e07e09ac5ad8603980000b830c8163c78fbc6815b4",
+        "url": "https://www.fjc.gov/sites/default/files/history/judges.csv"
+      },
+      {
+        "bytes": 495004,
+        "file": "demographics.csv",
+        "last_modified": "Sun, 20 Dec 2026 06:05:19 GMT",
+        "sha256": "b4be00b046eb12b14820c4e2959a637ca2f3f5d405829d1e2a673158ec1f16eb",
+        "url": "https://www.fjc.gov/sites/default/files/history/demographics.csv"
+      },
+      {
+        "bytes": 686047,
+        "file": "education.csv",
+        "last_modified": "Sun, 20 Dec 2026 06:05:22 GMT",
+        "sha256": "64716587c0bf1646fc7f9b7c95845586d99fe5b9ba04121f4156c752ca18cc27",
+        "url": "https://www.fjc.gov/sites/default/files/history/education.csv"
+      },
+      {
+        "bytes": 1646690,
+        "file": "federal-judicial-service.csv",
+        "last_modified": "Sun, 20 Dec 2026 06:05:21 GMT",
+        "sha256": "8892a2e13259c54f81b8d98e31ccc0819b14dcae8f3aeb08f1914ded65d12166",
+        "url": "https://www.fjc.gov/sites/default/files/history/federal-judicial-service.csv"
+      },
+      {
+        "bytes": 143180,
+        "file": "other-federal-judicial-service.csv",
+        "last_modified": "Sun, 20 Dec 2026 06:05:21 GMT",
+        "sha256": "c1f4ebc13e13e95bb39647900dae90ff0db7b2c18f302fa15b5f7ec88a5b51ed",
+        "url": "https://www.fjc.gov/sites/default/files/history/other-federal-judicial-service.csv"
+      },
+      {
+        "bytes": 119012,
+        "file": "other-nominations-recess.csv",
+        "last_modified": "Sun, 20 Dec 2026 06:05:24 GMT",
+        "sha256": "cc4832c17fda4bcfd528b2d0d5da255b81f1b3105f981b573b8ff419f71745b8",
+        "url": "https://www.fjc.gov/sites/default/files/history/other-nominations-recess.csv"
+      },
+      {
+        "bytes": 1975139,
+        "file": "professional-career.csv",
+        "last_modified": "Sun, 20 Dec 2026 06:05:24 GMT",
+        "sha256": "815299d485ab36161185e05724cfe1aa925c562fb9eaad9a3860926460acf2e1",
+        "url": "https://www.fjc.gov/sites/default/files/history/professional-career.csv"
+      }
+    ]
+  },
+  "verified": {
+    "data_revision": "8924391528a4de874b55770e057690597ed42160",
+    "methods": {
+      "DICTIONARY.md": "git-blob-sha1",
+      "README.md": "git-blob-sha1",
+      "fjc-judges.duckdb": "lfs-sha256",
+      "release-manifest.json": "git-blob-sha1"
+    },
+    "revision": "97884de79540c194ebadfd7a56b05a5f938b5e51",
+    "urls": {
+      "DICTIONARY.md": "https://huggingface.co/datasets/Nason/fjc-judges-database/resolve/97884de79540c194ebadfd7a56b05a5f938b5e51/DICTIONARY.md",
+      "README.md": "https://huggingface.co/datasets/Nason/fjc-judges-database/resolve/97884de79540c194ebadfd7a56b05a5f938b5e51/README.md",
+      "fjc-judges.duckdb": "https://huggingface.co/datasets/Nason/fjc-judges-database/resolve/97884de79540c194ebadfd7a56b05a5f938b5e51/fjc-judges.duckdb",
+      "release-manifest.json": "https://huggingface.co/datasets/Nason/fjc-judges-database/resolve/97884de79540c194ebadfd7a56b05a5f938b5e51/release-manifest.json"
+    },
+    "verified_at": "2026-12-20T17:19:53Z"
+  }
+}

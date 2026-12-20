@@ -1,6 +1,6 @@
 # FJC Biographical Directory of Article III Federal Judges as a DuckDB database
 
-Biographies and appointments of 4,080 Article III federal judges, from 1789 through the FJC source snapshot of November 26, 2026. Use the directory to study appointment timelines, education and careers. The six tables include 4,782 appointment records; count judges separately from appointments. The current-judges view reflects this snapshot, not a live roster.
+Biographies and appointments of 4,098 Article III federal judges, from 1789 through the FJC source snapshot of December 20, 2026. Use the directory to study appointment timelines, education and careers. The six tables include 4,800 appointment records; count judges separately from appointments. The current-judges view reflects this snapshot, not a live roster.
 
 <a id="quick-start"></a>
 
@@ -49,22 +49,22 @@ Queries run on your computer and read the byte ranges they need. A small result 
 
 See the [data dictionary](https://github.com/ian-nason/fjc-judges-database/blob/main/DICTIONARY.md) for column definitions.
 
-The directory contains FJC records for U.S. Article III judges from 1789 onward. **37,832 rows across six tables.** Latest commission date in this snapshot: November 23, 2026.
+The directory contains FJC records for U.S. Article III judges from 1789 onward. **38,055 rows across six tables.** Latest commission date in this snapshot: December 11, 2026.
 
 | Table | One row per | Rows |
 |-------|-------------|-----:|
-| `judges` | judge: name, birth/death date and place, gender, race or ethnicity | 4,080 |
-| `federal_judicial_service` | Article III appointment: court, appointing president and party, ABA rating, seat, nomination, committee, Senate vote, confirmation, commission, chief-judge service, senior status, termination | 4,782 |
-| `education` | degree | 8,165 |
-| `professional_career` | career entry (free text, in sequence) | 19,349 |
-| `other_federal_judicial_service` | non-Article III federal judicial post (magistrate, bankruptcy, territorial ...) | 619 |
+| `judges` | judge: name, birth/death date and place, gender, race or ethnicity | 4,098 |
+| `federal_judicial_service` | Article III appointment: court, appointing president and party, ABA rating, seat, nomination, committee, Senate vote, confirmation, commission, chief-judge service, senior status, termination | 4,800 |
+| `education` | degree | 8,204 |
+| `professional_career` | career entry (free text, in sequence) | 19,495 |
+| `other_federal_judicial_service` | non-Article III federal judicial post (magistrate, bankruptcy, territorial ...) | 621 |
 | `other_nominations_recess` | unsuccessful nomination or recess appointment (free text) | 837 |
 
 `nid` links the six tables within this directory. Child tables have several rows per judge, so count distinct `nid` values for people and appointment rows for service records. For CourtListener, join `courtlistener.judges.fjc_id` to this database's `judges.jid`, not `nid`.
 
-The join is incomplete. In the September 30, 2026 CourtListener snapshot, 3,710 of this directory's 4,080 judges match; only 132 of 500 FJC judges first commissioned in August 2016 or later match. Use a left join to keep unmatched FJC judges. The FJC sometimes supplies the same value in both ID columns; that is not a reason to join on `nid` instead.
+The join is incomplete. In the September 30, 2026 CourtListener snapshot, 3,710 of the November 26, 2026 directory's 4,080 judges matched; only 132 of 500 FJC judges first commissioned in August 2016 or later matched. Use a left join to keep unmatched FJC judges. The FJC sometimes supplies the same value in both ID columns; that is not a reason to join on `nid` instead.
 
-`v_current_judges` lists appointments with no termination date as recorded in the published November 26, 2026 source snapshot (active and senior service). It is not a live roster. Columns and null rates: [DICTIONARY.md](DICTIONARY.md).
+`v_current_judges` lists appointments with no termination date as recorded in the published December 20, 2026 source snapshot (active and senior service). It is not a live roster. Columns and null rates: [DICTIONARY.md](DICTIONARY.md).
 
 Companion datasets: [FJC case-level Integrated Database](https://github.com/ian-nason/fjc-database) and [SCDB](https://github.com/ian-nason/scdb-database).
 
@@ -74,7 +74,8 @@ No first-of-year dates are invented for year-only source values.
 
 Chief-judge service exports contain years, not full dates. The four `chief_judge_*_year`
 INTEGER columns retain these values; the existing DATE columns remain NULL for year-only
-entries. This recovers 2,447 populated year values previously lost during conversion.
+entries. This retains 2,455 populated year values (December 20, 2026 snapshot) that would
+otherwise be lost during conversion.
 `birth_year_raw` and `degree_year_raw` preserve approximate years and ranges such as
 `ca. 1793` and `1949-1951`; the corresponding INTEGER remains NULL when precision is uncertain.
 
@@ -88,7 +89,8 @@ entries. This recovers 2,447 populated year values previously lost during conver
   `other_federal_judicial_service.description`) are the FJC's prose; parse with care.
 - `seat_id` links successive holders of one seat; it is blank for some historical courts.
 - Dates before 1900 are exact where the FJC records them; `commission_date` is missing for
-  0.7% of appointments (mostly 18th-19th century).
+  1.0% of appointments (mostly 18th-19th century, plus appointees confirmed but not yet
+  commissioned when the snapshot was taken).
 
 ## More example queries
 
@@ -139,6 +141,16 @@ Remote queries run on your machine. File size is disk storage, not required RAM;
 
 Source: [Federal Judicial Center (Biographical Directory of Article III Federal Judges)](https://www.fjc.gov/history/judges/biographical-directory-article-iii-federal-judges-export). License: Public domain.
 
+
+### December 20, 2026 refresh
+
+The refreshed source exports (retrieved December 20, 2026) yield **38,055 rows across six tables**: 4,098 judge records and 4,800 appointment records. Compared with the published November 26 snapshot, this adds 223 stored rows and 18 judge records (`nid`s) with their 18 appointment records; no judge or appointment keys were removed, and four existing judge rows changed (two gained full birth/death dates after deaths recorded in late 2026; two recent judges' gender and race or ethnicity moved from "Not Yet Available" to recorded values). Of the 18 added judges, five were commissioned on December 11, 2026 and 13 have appointment records with no commission date yet, so the latest recorded commission is December 11, 2026.
+
+Six of the seven source CSVs changed since the November 26 source lock (reconfirmed unchanged on November 29); `other-nominations-recess.csv` is byte-identical and its table is row-identical to the published release. The schemas are unchanged, and all six loaded table counts reconcile exactly to the source CSVs. The build passed 21 unit tests and 15 builder checks. Released datapond clients were not re-smoked for this release (none was installed in the build environment); the published artifact passed an anonymous HTTP range request and an anonymous DuckDB httpfs `_metadata` query at the pinned revision.
+
+Published with datapond-build 0.1.5 `publish_release` (two commits: data + dictionary + manifest, then the card pinned to the data revision; every file verified by content identity at the final revision). Verified release revision: [`97884de79540c194ebadfd7a56b05a5f938b5e51`](https://huggingface.co/datasets/Nason/fjc-judges-database/commit/97884de79540c194ebadfd7a56b05a5f938b5e51). The previous release remains available at revision `64fb39660fbf1795521c5fbcf86371bbe19be907` (rollback path).
+
+See the [source lock](docs/source-lock-2026-12-20.json), [validation summary](docs/refresh-2026-12-20.json) and the [verified release manifest](docs/release-manifest-2026-12-20.json) for exact input and artifact identities.
 
 ### November 26, 2026 refresh
 
@@ -252,7 +264,7 @@ overwrite a head that another publisher has changed.
 
 Code: MIT. Data: public domain (Federal Judicial Center).
 
-The reviewed current hosted card is retained in [HF-README.md](HF-README.md). The checked publisher still generates future cards from `card.yaml`; that template includes recurring reader guidance. Compare the generated card against this reviewed copy before upload. For a future release, update counts and version links, retain the guidance and caveats, and inspect the rendered card before upload.
+The reviewed current hosted card is retained in [HF-README.md](HF-README.md). Since the December 20, 2026 release the card is generated from `card.yaml` by datapond-build's `publish_release`, which pins the card's URLs to the immutable data revision; `card.yaml` carries the recurring reader guidance and caveats. For a future release, update counts, snapshot dates and version links in `card.yaml`, retain the guidance and caveats, inspect the rendered card (`--render-only`) before upload, and refresh the retained copy afterwards.
 
 The verified prior public HF snapshot has identical table counts and appointment
 keys. Judge Angela Colmenero's existing appointment (nid 13762219, sequence 1)
